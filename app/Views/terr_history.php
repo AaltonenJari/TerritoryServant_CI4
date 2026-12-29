@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>TerritoryServant - Historia</title>
+  <link rel="stylesheet" type="text/css" href="<?= base_url('assets/css/terr_mark.css') ?>">
+  <link rel="stylesheet" type="text/css" href="<?= base_url('assets/css/territory.css') ?>">
+  <link rel="stylesheet" type="text/css" href="<?= base_url('assets/css/events.css') ?>">
+  
+  <!--link jquery ui css-->
+  <link type="text/css" rel="stylesheet" href="<?= base_url('assets/jquery-ui-1.12.1/jquery-ui.css'); ?>" />
+
+  <!--load jquery-->
+  <script src="<?= base_url('assets/javascript/jquery-1.10.2.js'); ?>"></script>
+  <!--load jquery ui js file-->
+  <script src="<?= base_url('assets/jquery-ui-1.12.1/jquery-ui.js'); ?>"></script>
+
+</head>
+
+<body>
+
+  <div class="container">
+    <?= form_open('history/' . $terr_nbr . '/' . $main_display, [
+        'class' => 'dialog_form_area'
+        ]) ?>
+      <div class="dialog-form-container">
+        <!-- Header -->
+        <div class="dialog-form-header">
+          <h1>Alueen <?php echo $terr_nbr; ?> historiatiedot</h1>
+        </div>
+
+        <!-- Sisältö -->
+        <div class="history-dialog-form-content">
+          <table class="table3">
+              <thead class="table3Header">
+                <tr>
+                  <th class="table3Hdr" colspan="20">Alueen käyntihistoria</th>
+                </tr>
+                <tr>
+                  <th class="table3HdrRow" width="5%">
+                    <div class="hdrtext">
+                      Alue<br>nro
+                    </div>
+                  </th>
+                  <th class="table3HdrRow" width="5%">
+                    <div class="hdrnbr">
+                      <?php echo $terr_nbr; ?>
+                    </div>
+                  </th>
+                  <th class="table3HdrRow" colspan="2" width="10%"></th>
+                </tr>
+              </thead>
+
+              <?php foreach ($event_data as $row_value) { ?>
+                <?php  
+                $luukutus = $row_value['method']['visit_method_0'];
+                if ($luukutus == 1) {
+                    $tooltip = 'Alue käyty luukuttamalla'; 
+                } else {
+                    $tooltip = '';
+                }
+                ?>
+                <tbody class="tooltip-group"
+                  <?php if ($tooltip != '') { ?>
+                    data-tooltip="<?php echo htmlspecialchars($tooltip); ?>"
+                        <?php } ?>>
+
+                    <tr>
+                      <?php foreach ($row_value['names'] as $name_value) { ?>
+                          <td class="event_nimi" colspan="4">
+                            <?php echo $name_value; ?>
+                          </td>
+                      <?php } ?>
+                    </tr>
+
+                    <tr>
+                        <?php $colidx = 0; ?>
+                      <?php foreach ($row_value['dates'] as $date_value) { ?>
+
+                        <?php if ($colidx % 2 == 0) { ?>
+                            <td class="event_lainattu" colspan="2">
+                              <?php echo $date_value; ?>
+                            </td>
+                          <?php } else { ?>
+                            <td class="event_palautettu" colspan="2">
+                                <?php echo $date_value; ?>
+                            </td>
+                          <?php } ?>
+                        <?php $colidx++; ?>
+                      <?php } ?>
+                    </tr>
+                </tbody>
+             <?php } ?>
+          </table>
+            <?php
+              // hidden input voidaan sijoittaa tänne tai formin sisään
+              $data_hidden = [
+                  'type'  => 'hidden',
+                  'id'    => 'submit_action',
+                  'name'  => 'action',
+                  'value' => 'Update',
+                  'class' => 'submit_action_btn'
+              ];
+              echo form_input($data_hidden);
+            ?>
+        </div><!-- dialog-form-content -->
+
+        <div class="footer-area">
+            <div class="button-group">
+              <div class="button-left">
+                <?php          
+                $data = [
+                    'type'  => 'submit',
+                    'id'    => 'submit_remove',
+                    'name'  => 'action_btn',
+                    'value' => 'Poista',
+                    'class' => 'submit_btn'
+                ];
+                      
+                // Poista-painike disabloidaan, jos tapahtumia ei ole.
+                if (empty($can_remove)) {
+                    $data['disabled'] = 'disabled';
+                }
+
+                $js = ['onClick' => 'jsFunction_remove(this);'];
+                echo form_input($data,' ',$js);
+                ?>
+              </div>
+  
+              <div class="buttons-center">
+                  <?php if ($can_undo) {
+                    $data = [
+                        'type'  => 'image',
+                        'id'    => 'submit_undo',
+                        'name'  => 'action_btn',
+                        'value' => 'Undo',
+                        'class' => 'submit_undo',
+                        'src' => base_url("assets/images/Undo.jpg"),
+                        'title' => 'Kumoa'
+                    ];
+                      
+                    $js = ['onClick' => 'jsFunction_undo(this);'];
+                    echo form_submit($data,' ',$js);
+                  } else {
+                    $data = [
+                        'type'  => 'image',
+                        'id'    => 'submit_undo_disabled',
+                        'name'  => 'action_btn_disabled',
+                        'value' => 'Undo',
+                        'class' => 'submit_btn_disabled',
+                        'src' => base_url("assets/images/Undo_disabled.jpg"),
+                        'disabled'  => 'true'
+                    ];
+                    echo form_submit($data);
+                  } ?>
+
+                  <?php if ($can_redo) {
+                    $data = [
+                        'type'  => 'image',
+                        'id'    => 'submit_redo',
+                        'name'  => 'action_btn',
+                        'value' => 'Redo',
+                        'class' => 'submit_undo',
+                        'src' => base_url("assets/images/Redo.jpg"),
+                        'title' => 'Tee uudelleen'
+                    ];
+                      
+                    $js = ['onClick' => 'jsFunction_redo(this);'];
+                    echo form_submit($data,' ',$js);
+                  } else {
+                    $data = [
+                        'type'  => 'image',
+                        'id'    => 'submit_redo_disabled',
+                        'name'  => 'action_btn_disabled',
+                        'value' => 'Redo',
+                        'class' => 'submit_btn_disabled',
+                        'src' => base_url("assets/images/Redo_disabled.jpg"),
+                        'disabled'  => 'true'
+                    ];
+                    echo form_submit($data);
+                  } ?>
+              </div>
+
+              <div class="button-right">
+                <?php          
+                    $data = [
+                      'type'  => 'submit',
+                      'id'    => 'submit_return_history',
+                      'name'  => 'action_btn',
+                      'value' => 'Paluu',
+                      'class' => 'submit_btn'
+                  ];
+                      
+                  $js = ['onClick' => 'jsFunction_return(this);'];
+                  echo form_input($data,' ',$js);
+                  ?>
+              </div>
+            </div><!-- button-group -->
+
+            <div class="form-error">
+              <?= session()->getFlashdata('error') ?>
+            </div>
+        </div><!-- footer-area -->
+
+    </div><!-- dialog-form-container -->
+    <?php echo form_close(); ?>
+    
+  </div><!-- container -->
+</body>
+
+<script>
+function jsFunction_remove(me) {
+	document.getElementById("submit_action").value = "Remove";
+}
+
+function jsFunction_return(me) {
+	document.getElementById("submit_action").value = "Return";
+}
+
+function jsFunction_undo(me) {
+	document.getElementById("submit_action").value = "Undo";
+}
+
+function jsFunction_redo(me) {
+	document.getElementById("submit_action").value = "Redo";
+}
+</script>
+         
+</html>

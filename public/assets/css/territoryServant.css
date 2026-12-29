@@ -1,0 +1,320 @@
+html,
+body {
+    height: 100%;
+    margin: 0;
+}
+
+.wrapper {
+    display: flex;
+    flex-direction: column;
+    height: 100vh;
+    overflow: hidden;
+    margin: 0 8px;
+}
+
+/* Yläpalkki pysyy paikallaan. Ylikirjataan tässä navbar.css:ssä oleva tyylimäärittely */
+.alue_navbar {
+    flex: 0 0 68px;
+    width: 100%;
+    box-sizing: border-box;
+    padding-top: 16px;
+}
+
+/* Sisältöalue vie jäljelle jäävän tilan */
+#content {
+    display: flex;
+    flex-direction: column;
+    flex: 1 1 0;
+    min-height: 0;
+    overflow: hidden;
+    border: 1px solid black;
+    padding-bottom: 4px;
+}
+
+/* Otsikko ei skrollaa */
+.headerArea {
+    flex: 0 0 auto;
+    padding: 0 10px 0 40px;
+    text-align: left;
+
+    border-bottom: 1px solid #cbdfe8;
+    box-shadow: 0 2px 5px rgba(50, 90, 110, 0.06);
+}
+
+h1 {
+  font-family: Verdana,Arial,Helvetica,sans-serif;
+  font-size: 24px;
+  padding-top: 10px;
+}
+
+h2 {
+  font-family: Verdana,Arial,Helvetica,sans-serif;
+  font-size: 18px;
+  color: #228;
+}
+
+.filterArea {
+  border: 1px solid black;
+  padding: 3px 18px 6px 25px; 
+}
+
+.selectortable {
+    display: flex;
+    width: 100%;
+    align-items: center;
+}
+
+.selector-column {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+    box-sizing: border-box;
+}
+
+.selector-column label {
+    font-weight: bold;
+    font-family: "Arial", Times, serif;
+    font-size: 15px;
+}
+
+.selector-filter {
+    flex: 0 0 9%;
+    margin-right: 5%;
+}
+
+.selector-code {
+    flex: 0 0 4.5%;
+    margin-right: 34%;
+}
+
+.selector-group {
+    flex: 0 0 9%;
+    margin-right: 34%;
+}
+
+.selector-borrow {
+    flex: 0 0 9%;
+    margin-right: 3.5%;
+}
+
+.selector-date {
+    flex: 0 0 8%;
+    margin-right: 2%;
+}
+
+.selector-reset {
+    flex: 1;
+    align-items: flex-end;
+}
+
+.selectortable select,
+.selectortable input[type="search"] {
+    width: 100%;
+    box-sizing: border-box;
+}
+
+.clearButton {
+    padding: 8px 5px 5px 5px;
+    font-family: "Arial", Times, serif;
+    font-size: 16px;
+    text-transform: uppercase;
+}
+
+/* Vain sisältönäyttö skrollaa */
+.content-area {
+    flex: 1 1 0;
+    min-height: 0;
+    overflow-y: auto;
+    overflow-x: auto;
+
+    /* padding: 2px 25px 2px 40px; */
+    background: #fdffff;
+    box-sizing: border-box;
+}
+
+/* Tilastotiedot-alueen sisennys */
+.statistics-area {
+    padding: 2px 25px 2px 40px;
+}
+
+.event-content-area {
+    padding: 0 25px 2px 40px;
+}
+
+/* Form täyttää content-alueen */
+.maintenance_form {
+    display: flex;
+    flex-direction: column;
+    flex: 1 1 0;
+    min-height: 0;
+}
+
+/* Sisältöalue täyttää formin */
+.form-content-area {
+    display: flex;
+    flex-direction: column;
+    flex: 1 1 0;
+    min-height: 0;
+    overflow: hidden;
+    background: #fdffff;
+}
+
+/* Taulukko käyttää vapaan tilan ja skrollaa */
+.table-container {
+    flex: 1 1 0;
+    min-height: 0;
+    overflow: auto;
+    border-bottom: 1px solid black;
+}
+
+/* Editoitavan lomakkeen tyylit */
+/* Painikkeet pysyvät lomakkella alhaalla */
+.form-button-area {
+    flex: 0 0 auto;
+    background: #fdffff;
+    padding: 0 60px 20px 60px;
+}
+
+.form-info-area {
+  margin: 10px 0px 10px 0px;
+}
+
+.form-error {
+  color: red;
+}
+
+.form-info {
+  color: blue;
+}
+
+.form-success {
+  color: green;
+}
+
+.form-button-group {
+    display: flex;
+    justify-content: space-between; /* Vasemmalle, keskelle, oikealle */
+    align-items: center;
+    width: 100%;
+}
+
+/* Keskialue (Undo / Redo) */
+.form-buttons-center {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+.form-buttons-center > *:not(:last-child) {
+  margin-right: 160px;
+}
+
+
+/* Painikkeet pysyvät alareunassa */
+.bottomArea {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+
+    flex: 0 0 auto;
+    padding: 8px 20px 8px 5px;
+
+    background: #ffffff;
+    margin-top: 8px;
+
+    border-top: 2px solid #b8d5e3;
+    border-radius: 10px 10px 0 0;
+    box-shadow: 0 -2px 6px rgba(50, 90, 110, 0.08);
+}
+
+.totalcount {
+    font-size: 16px;
+    padding: 2px 0 10px 10px;
+}
+
+.bottomButtons {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    justify-content: flex-end;
+}
+
+/* Väli kaikkien muiden paitsi ensimmäisen painikkeen eteen */
+.bottomButtons > * + * {
+    margin-left: 120px;
+}
+
+.btnAction {
+    padding: 8px 12px;
+    font-family: Arial, sans-serif;
+    font-size: 16px;
+    text-transform: uppercase;
+}
+
+
+/* Varmistusdialogin tyylit */
+.confirm-dialog {
+    display: none;
+    position: fixed;
+    left: 0; 
+    top: 0; 
+    width: 100%; 
+    height: 100%;
+    background: rgba(0,0,0,0.5);
+}
+
+.confirm-dialog-container {
+    width: 300px;
+    padding:20px;
+    background: linear-gradient(#fff, #ABDBFF);
+    border: 1px solid #ccc;
+    box-shadow: 0 0 5px;
+    box-sizing: border-box;
+    margin:100px auto;
+    height: 240px;
+}
+
+.confirm-button-area {
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end; /* Vie alalaitaan */
+    height: 130px;
+}
+
+.confirm-button-group {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  width: 100%;
+}
+
+/* Vasemman ja oikean napin tyyli */
+.confirm-button-left,
+.confirm-button-right {
+    height: 40px;
+    padding: 3px 5px;
+    border: 1px solid #0F799E;
+    background: linear-gradient(#00cccc 5%, #36caf0 100%);
+    color: #fff;
+    font-size: 18px;
+    font-weight: 700;
+    text-shadow: 0 1px 0 #13506D;
+    box-shadow: 0 0 3px;
+    width: 75px;
+}
+
+.confirm-button-left:hover,
+.confirm-button-right:hover {
+  background: linear-gradient(#36caf0 5%, #22abe9 100%);
+}
+
+.confirm-text {
+  padding:8px 5px 5px 5px; 
+  font-family: "Arial", Times, serif;
+  font-size: 14px;
+}
+
+.bold-area {
+    font-weight: bold;
+}
+

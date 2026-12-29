@@ -1,0 +1,246 @@
+.contentResizable {
+  height: 330px;
+  border: 1px solid black;
+  resize: vertical;
+  overflow: hidden;
+  min-height: 250px;
+  max-height: 700px;
+  padding-bottom: 4px;
+}
+
+.scrollInner {
+  height:100%;
+  overflow: auto;
+}
+
+
+/* Set header to stick to the top of the container. */
+#table2 thead tr th {
+  position: sticky;
+  top: 0;
+  background: #00cccc;
+}
+
+/* Because we must set sticky on th,
+ we have to apply background styles here
+ rather than on thead */
+#table2 th {
+  padding:3px 10px 3px 10px; 
+  border-left: 1px dotted rgba(200, 209, 224, 0.6);
+  border-bottom: 1px solid #e8e8e8;
+  text-transform: uppercase;
+  background: #00cccc;
+  text-align: left;
+  /* With border-collapse, we must use box-shadow or psuedo elements
+  for the header borders */
+  box-shadow: 0px 0px 0 2px #e8e8e8;
+  overflow: visible;
+  z-index: 1000;
+}
+
+/* Basic Table Styling */
+table {
+  width: 100%;
+  font-family: sans-serif;
+}
+
+#table2 td {
+  padding:3px 10px 3px 10px; 
+}
+
+#table2 tbody tr {
+  border-bottom: 2px solid #e8e8e8;
+}
+
+#table2 thead {
+  font-weight: 500;
+  color: rgba(0, 0, 0, 0.85);
+}
+
+
+.filterArea {
+  border: 1px solid black;
+}
+
+#filterArea
+{
+  padding:3px 3px 3px 15px; 
+}
+
+#selectortable {
+   border-collapse: collapse;
+}
+
+#selectortable th {
+  font-family: "Arial", Times, serif;
+  font-size: 15px;
+}
+
+#selectortable tr th:nth-child(1), #selectortable tr td:nth-child(1) {
+  padding:3px 3px 3px 8px; 
+  text-align: left;
+}
+
+#selectortable tr th:nth-child(2), #selectortable tr td:nth-child(2) {
+  padding:3px 3px 3px 15px; 
+  text-align: left;
+}
+
+#selectortable tr th:nth-child(3), #selectortable tr td:nth-child(3) {
+  padding:3px 3px 3px 40px; 
+  text-align: left;
+}
+
+#selectortable tr th:nth-child(4), #selectortable tr td:nth-child(4) {
+  padding:3px 3px 3px 10px; 
+  text-align: left;
+}
+
+#selectortable tr th:nth-child(5), #selectortable tr td:nth-child(5) {
+  padding:3px 15px 3px 3px; 
+  text-align: right;
+}
+
+.middleArea {
+  padding:0px 3px 0px 3px; 
+}
+
+
+.bottomArea {
+	padding-top: 8px;
+}
+
+#bottomtable {
+  border-collapse: collapse;
+}
+
+/* Test styling */
+.headerArea {
+  padding:0px 10px 0px 40px; 
+  text-align: left;
+}
+
+h1 {
+  font-family: Verdana,Arial,Helvetica,sans-serif;
+  font-size: 24px;
+}
+
+h2 {
+  font-family: Verdana,Arial,Helvetica,sans-serif;
+  font-size: 18px;
+  color: #228;
+}
+
+/* Select the first column */
+#table2 tr td:nth-child(-n + 1) {
+  background-color: rgba(166,166,166,.65);
+  text-align: center;
+}
+
+#table2 tr th:nth-child(1), #table2 tr th:nth-child(4), #table2 tr td:nth-child(4) {
+  text-align: center;
+}
+
+#table2 tr th:nth-child(5), #table2 tr th:nth-child(6) {
+  text-align: center;
+}
+
+
+#table2 tr td:nth-child(5), #table2 tr td:nth-child(6) {
+  text-align: right;
+}
+
+#table2 tr:hover {
+    background: #e6f7ff !important;
+}
+
+
+#table2 th:hover {
+    background: #009999 !important;
+    color: white;
+    z-index: 1001;
+}
+
+.tooltip-cell {
+    position: relative;
+    z-index: 1;
+}
+
+.tooltip-cell .tooltip-text {
+    visibility: hidden !important;
+    position: absolute;
+    left: 40%;
+    top: 50%;
+    transform: translateY(-50%);
+
+    background: rgba(51, 51, 51, 0.8);
+    color: white;
+    padding: 5px 8px;
+    border-radius: 4px;
+    white-space: nowrap;
+    z-index: 1002;
+}
+
+.tooltip-cell:hover .tooltip-text {
+    visibility: visible !important;
+    text-transform: none !important;
+}
+
+#totalcount
+{
+  font-size: 16px;
+  padding:2px 0px 0px 5px; 
+}
+
+button {
+  padding:8px 5px 5px 5px; 
+  font-family: "Arial", Times, serif;
+  font-size: 16px;
+  text-transform: uppercase;
+}
+
+.btn-clear {
+	float: right;
+}
+
+.btnAction {
+  float: right;
+  padding:8px 5px 5px 5px; 
+  font-family: "Arial", Times, serif;
+  font-size: 16px;
+  text-transform: uppercase;
+}
+
+.btnFormAction {
+  padding:8px 5px 5px 5px; 
+  font-family: "Arial", Times, serif;
+  font-size: 16px;
+  text-transform: uppercase;
+}
+
+.sort_asc,
+.sort_desc {
+    position: relative;
+    padding-right: 20px;
+}
+
+.sort_asc:after {
+    content: "▲";
+    position: absolute;
+    right: 5px;
+}
+
+.sort_desc:after {
+    content: "▼";
+    position: absolute;
+    right: 5px;
+}
+
+.tyhja_rivi {
+  height: 15px;
+}
+
+
+#settings_content {
+  margin: auto;
+}

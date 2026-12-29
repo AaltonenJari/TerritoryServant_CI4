@@ -1,0 +1,29 @@
+# Auto detect text files and normalize to LF
+* text=auto
+
+# Treat common text files explicitly as text
+*.php   text
+*.html  text
+*.css   text
+*.js    text
+*.json  text
+*.xml   text
+*.txt   text
+*.md    text
+*.yml   text
+*.yaml  text
+
+# Binary files
+*.png   binary
+*.jpg   binary
+*.jpeg  binary
+*.gif   binary
+*.ico   binary
+*.zip   binary
+*.pdf   binary
+
+# Eclipse/IDE metadata – no diff needed
+.settings/* -diff
+.svn/*      -diff
+.project    -diff
+.buildpath  -diff

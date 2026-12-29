@@ -1,0 +1,425 @@
+:root {
+  --deep-crimson-red: #930202;
+  --dark-crimson: #890101;
+}
+
+.container {
+    width: 100%;
+    margin: 0;
+}
+
+/* Lomake toimii dialogina */
+.dialog_form_area {
+    width: 365px;
+    height: 500px;
+    padding: 0 20px;
+    margin: 40px auto;
+    box-sizing: border-box;
+
+    background: linear-gradient(#fff, #ABDBFF);
+    border: 1px solid #ccc;
+    box-shadow: 0 0 5px;
+
+    font-family: 'Marcellus', serif;
+}
+
+/* Dialogin kolme aluetta */
+.dialog-form-container {
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+    min-height: 0;
+}
+
+/* Otsikko */
+.dialog-form-header {
+    flex: 0 0 auto;
+}
+
+.dialog-form-header h1 {
+    font-family: Verdana, Arial, Helvetica, sans-serif;
+    font-size: 24px;
+    text-align: center;
+}
+
+/* Taulukon sisältöalue */
+.dialog-form-content {
+    flex: 1 1 auto;
+    min-height: 0;
+    overflow-y: auto;
+    overflow-x: auto;
+    background: inherit;
+}
+
+.history-dialog-form-content {
+    flex: 1 1 auto;
+    min-height: 0;
+    overflow-y: auto;
+    overflow-x: auto;
+    border: 1px solid black;
+    background: white;
+}
+
+table {
+  width: 100%;
+  font-family: sans-serif;
+}
+
+#fugo{
+  float:right
+}
+
+.maintenance_form_area {
+	min-height: 380px;
+}
+
+h1 {
+  text-align:center;
+  font-size:28px
+}
+
+hr {
+  border:0;
+  border-bottom:1.5px solid #ccc;
+  margin-top:-10px;
+  margin-bottom:30px
+}
+
+label{
+  font-size:17px
+}
+
+.insert_value {
+  padding-left: 4px;
+  font-size:15px;
+  width:190px;
+  -moz-box-sizing:border-box;
+  -webkit-box-sizing:border-box;
+  box-sizing:border-box;
+}
+
+
+#cardtable tr {
+  height:30px;
+}
+
+.profile_desc {
+  padding-left: 4px;
+  font-size:17px
+}
+
+.profile_value {
+  padding-left: 4px;
+  font-size:17px;
+  width:200px;
+  -moz-box-sizing:border-box;
+  -webkit-box-sizing:border-box;
+  box-sizing:border-box;
+}
+
+.dropdown_field {
+  padding-left: 4px;
+  font-size:17px;
+  width:200px;
+  -moz-box-sizing:border-box;
+  -webkit-box-sizing:border-box;
+  box-sizing:border-box;  
+}
+
+.enableadminonly {
+  padding-left: 4px;
+  font-size:17px;
+  background: #e8e4e46b;
+  border:1px solid #ccc;
+  width:200px;
+  -moz-box-sizing:border-box;
+  -webkit-box-sizing:border-box;
+  box-sizing:border-box;
+}
+
+.text-danger {
+  color: var(--deep-crimson-red);
+}
+
+.text-danger-bottom {
+  padding-top: 10px;
+  color: var(--dark-crimson);
+}
+
+.fullwidth {
+    width: 100%;
+    box-sizing: border-box;
+}
+
+.delete_event_area {
+  width: 450px;
+  height: 500px;
+}
+
+.delete_event_subhdr {
+    font-size: 20px;
+    padding:0px 0px 15px 5px; 
+}
+
+
+.delete_settings {
+  display: flex;
+  flex-direction: column;
+  margin-top: 15px;
+  font-size: 14px;
+  padding-left: 20px; 
+}
+
+.delete_setting {
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  margin-bottom: 20px;
+}
+
+
+.year_dropdown {
+  margin: 0px 5px;
+  background-color: inherit;
+}
+
+.delete_checkbox {
+    margin: 0 0 0 4px;
+	transform: scale(1.1);
+}
+
+.delete_feedback {
+  background: linear-gradient(#E4F2FF, #A3CCF5);
+  border: 1px solid #8ABFEA;
+  border-radius: 8px;
+  padding: 10px 15px;
+  color: #1A3B57; /* Tummansininen-harmaa */
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+  opacity: 0;
+  transform: translateY(-5px);
+  animation: fadeInFeedback 0.5s ease-out forwards;
+}
+
+
+.delete_feedback p {
+  margin: 4px 0;
+  padding: 5px 0px 5px 5px;
+}
+
+@keyframes fadeInFeedback {
+  from {
+    opacity: 0;
+    transform: translateY(-5px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Footer */
+.footer-area {
+    flex: 0 0 auto;
+    padding: 10px 0;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.form-error {
+    margin: 0 0 10px 0;
+    width: 100%;
+    min-height: 0;
+    color: red;
+    text-align: center;
+}
+
+.button-group {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    width: 100%;
+}
+
+/* Painikkeiden perusilme */
+.footer-area input[type="submit"],
+.footer-area input[type="image"],
+.footer-area button {
+    cursor: pointer;
+    vertical-align: middle;
+    transition: transform 0.2s ease;
+}
+
+/* Vasemman, keskimmäisen ja oikean napin tyyli */
+.button-left input,
+.button-center input,
+.button-right input {
+    height: 40px;
+    padding: 3px 5px;
+    border: 1px solid #0F799E;
+    background: linear-gradient(#00cccc 5%, #36caf0 100%);
+    color: #fff;
+    font-size: 18px;
+    font-weight: 700;
+    text-shadow: 0 1px 0 #13506D;
+    box-shadow: 0 0 3px;
+}
+
+/* Käytössä olevien painikkeiden hover-efekti */
+.button-left input:not(:disabled):hover,
+.button-center input:not(:disabled):hover,
+.button-right input:not(:disabled):hover {
+    background: linear-gradient(#36caf0 5%, #22abe9 100%);
+    transform: scale(1.05);
+}
+
+/* Käytöstä poistettu painike */
+.button-left input:disabled,
+.button-left input:disabled:hover,
+.button-center input:disabled,
+.button-center input:disabled:hover,
+.button-right input:disabled,
+.button-right input:disabled:hover
+{
+    background: #ccc;
+    color: #666;
+    border: 1px solid #aaa;
+    cursor: not-allowed;
+    opacity: 0.7;
+    text-shadow: none;
+    box-shadow: none;
+}
+
+
+/* Keskialue (Undo / Redo) */
+.buttons-center {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.buttons-center > *:not(:last-child) {
+  margin-right: 25px;
+}
+
+
+/* Kuvapainikkeet */
+input.submit_undo {
+  border: 1px solid #0F799E;
+  max-width: 40px;
+  max-height: 46px;
+}
+
+input.submit_btn_disabled {
+  border: 1px solid #9ea0a0;
+  max-width: 40px;
+  max-height: 46px;
+}
+
+
+/* Varmistusdialogin tyylit */
+.confirm-form-area {
+  width: 300px;
+  min-height: 240px;
+  margin-top: 100px;
+}
+
+.confirm-dialog {
+    position: fixed;
+    left: 0; 
+    top: 0; 
+    width: 100%; 
+    height: 100%;
+    background: rgba(0,0,0,0.5);
+}
+
+.confirm-dialog-container {
+    width: 300px;
+    padding:20px;
+    background: linear-gradient(#fff, #ABDBFF);
+    border: 1px solid #ccc;
+    box-shadow: 0 0 5px;
+    box-sizing: border-box;
+    margin:100px auto;
+}
+
+.confirm-button-area {
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end; /* Vie alalaitaan */
+    height: 190px;
+}
+
+.confirm-button-group {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  width: 100%;
+}
+
+/* Vasemman ja oikean napin tyyli */
+.confirm-button-left input,
+.confirm-button-right input {
+    height: 40px;
+    padding: 3px 5px;
+    border: 1px solid #0F799E;
+    background: linear-gradient(#00cccc 5%, #36caf0 100%);
+    color: #fff;
+    font-size: 18px;
+    font-weight: 700;
+    text-shadow: 0 1px 0 #13506D;
+    box-shadow: 0 0 3px;
+    width: 75px;
+}
+
+.confirm-button-left input:hover,
+.confirm-button-right input:hover {
+  background: linear-gradient(#36caf0 5%, #22abe9 100%);
+}
+
+.confirm-text-header {
+  padding: 8px 5px 10px 5px; 
+  font-family: "Arial", Times, serif;
+  font-weight: 600;
+  font-size: 16px;
+}
+
+.confirm-text {
+  padding:8px 5px 5px 15px; 
+  font-family: "Arial", Times, serif;
+  font-size: 14px;
+}
+
+.bold-area {
+    font-weight: bold;
+}
+
+.table3 .tooltip-group {
+    position: relative;
+}
+
+.table3 .tooltip-group::after {
+    content: attr(data-tooltip);
+    display: none;
+    position: absolute;
+
+    left: 50%;
+    top: 50%;
+    transform: translate(-50%, -50%);
+
+    background: rgba(51, 51, 51, 0.8);
+    color: white;
+    padding: 5px 8px;
+    border-radius: 4px;
+    white-space: nowrap;
+    z-index: 1000;
+}
+
+.table3 .tooltip-group:hover::after {
+    display: block;
+}
+
+.table3 .tooltip-group:not([data-tooltip])::after {
+    display: none !important;
+}
+
