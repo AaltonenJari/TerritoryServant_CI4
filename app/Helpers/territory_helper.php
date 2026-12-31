@@ -40,3 +40,24 @@ if (! function_exists('get_default_return_date')) {
 		return $lastDateDefault->format('Y-m-d');
 	}
 }
+
+if (! function_exists('loadUndoRedoStack')) {
+    function loadUndoRedoStack($stackKey)
+    {
+        $session = session();
+        $stored_stack = $session->get($stackKey);
+
+        if (is_string($stored_stack) && $stored_stack !== '') {
+            $stack = @unserialize($stored_stack);
+
+            if ($stack instanceof UndoRedoStack) {
+                $this->undoRedoStack = $stack;
+                return $this->undoRedoStack;
+            }
+        }
+
+        $this->undoRedoStack = new UndoRedoStack();
+
+        return $this->undoRedoStack;
+    } // loadUndoRedoStack}
+}

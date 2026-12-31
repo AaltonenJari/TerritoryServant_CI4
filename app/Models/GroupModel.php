@@ -26,7 +26,6 @@ class GroupModel extends Model
                    'left'
             );
 
-
         //Järjestys
         switch ($sort_by) {
             case "group_id":
@@ -45,7 +44,6 @@ class GroupModel extends Model
                 break;
         } // switch
 
-
         // Suoritetaan kysely.
         $rows = $builder->get()->getResult();
 
@@ -55,4 +53,35 @@ class GroupModel extends Model
         ];
 
     } // search
+
+    function get_id_by_name($name)
+    {
+        $builder = $this->db->table('alue_group');
+
+		$result = $builder->select('group_id')
+			->where('group_name', $name)
+			->get()
+			->getRow();
+
+		return $result ? (int) $result->person_id : -1;
+    } // get_id_by_name
+
+	public function insertGroup($data)
+	{
+		return $this->db->table('alue_group')->insert($data);
+	}
+	
+	public function deleteGroup($key_id)
+	{
+		return $this->db->table('alue_group')
+			->where('group_id', $key_id)
+			->delete();
+	}
+	
+	public function updateGroup($data, $key)
+	{
+		return $this->db->table('alue_group')
+			->where('group_id', $key)
+			->update($data);
+	}    
 }

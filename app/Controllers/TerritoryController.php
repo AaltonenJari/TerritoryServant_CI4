@@ -50,6 +50,7 @@ class TerritoryController extends BaseController
 			// Lisätään SettingsModel-kutsu.
 			$this->settingsModel->checkInitializeSettings();
 		}
+        $session->set('maintenance_initialized', false); // Reset maintenance view state when leaving the maintenance page
 
 		// Käyntitavan ylikirjoitusta ei käytetä oletuksena.
 		$session->set('override_visit_method', false);

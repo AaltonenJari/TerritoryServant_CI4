@@ -13,7 +13,9 @@ class MaintenanceController extends BaseController
     protected $maintenanceModel;
     protected $eventModel;
     protected $territoryModel;
+
     protected $undoRedoStack;
+    protected $stackKey;
 
 	public function initController(
 		\CodeIgniter\HTTP\RequestInterface $request,
@@ -27,7 +29,9 @@ class MaintenanceController extends BaseController
         $this->maintenanceModel = new MaintenanceModel();
         $this->eventModel = new EventModel();
         $this->territoryModel = new TerritoryModel();
+
         $this->undoRedoStack = new UndoRedoStack();
+        $this->stackKey = 'undo_redo_terr_edit';
     }
 
     public function display(
@@ -108,7 +112,7 @@ class MaintenanceController extends BaseController
             $session->remove('error');
         } else {
             // Myöhemmät kutsut: palautetaan aikaisempi pino
-            $this->loadUndoRedoStack();
+            $this->loadUndoRedoStack($this->stackKey);
         }
 
         $data['can_undo'] = $this->undoRedoStack->can_undo();
@@ -116,17 +120,17 @@ class MaintenanceController extends BaseController
         
         /** SERIALIZE **/
         $session->set(
-            'undo_redo_terr_edit',
+            $this->stackKey,
             serialize($this->undoRedoStack)
         );
 
         return view('maintenance_view', $data);
     } // display
 
-    private function loadUndoRedoStack()
+    private function loadUndoRedoStack($stackKey)
     {
         $session = session();
-        $stored_stack = $session->get('undo_redo_terr_edit');
+        $stored_stack = $session->get($stackKey);
 
         if (is_string($stored_stack) && $stored_stack !== '') {
             $stack = @unserialize($stored_stack);
@@ -157,7 +161,7 @@ class MaintenanceController extends BaseController
 
 
         // Undo/redo-pino
-        $this->loadUndoRedoStack();
+        $this->loadUndoRedoStack($this->stackKey);
 
         // Haetaan poistettavan alueen tiedot
         $columns = [
@@ -209,7 +213,7 @@ class MaintenanceController extends BaseController
         $this->undoRedoStack->execute($terr_edit_info);
 
         $session->set(
-            'undo_redo_terr_edit',
+            $this->stackKey,
             serialize($this->undoRedoStack)
         );
 
@@ -303,7 +307,7 @@ class MaintenanceController extends BaseController
         $field_old_alue_taloudet = $request->getPost('alue_taloudet_old') ?? [];
 
         // Undo/redo-pino
-        $this->loadUndoRedoStack();
+        $this->loadUndoRedoStack($this->stackKey);
 
         $updated_rows = 0;
         foreach ($field_alue_codes as $i => $terr_code) {
@@ -362,7 +366,7 @@ class MaintenanceController extends BaseController
 
         // Tallennetaan undo/redo-pino
         $session->set(
-            'undo_redo_terr_edit',
+            $this->stackKey,
             serialize($this->undoRedoStack)
         );
 
@@ -506,7 +510,7 @@ class MaintenanceController extends BaseController
         $request = $this->request;
 
         // Undo/redo-pino
-        $this->loadUndoRedoStack();
+        $this->loadUndoRedoStack($this->stackKey);
         
         //Uuden alueen oletuskäyntipäivä 5 vuotta sitten
         $endDate = new \DateTime('first day of january');
@@ -546,7 +550,7 @@ class MaintenanceController extends BaseController
         $this->maintenanceModel->insert_territory($insert_data);
         
         $session->set(
-            'undo_redo_terr_edit',
+            $this->stackKey,
             serialize($this->undoRedoStack)
         );
 
@@ -577,7 +581,7 @@ class MaintenanceController extends BaseController
         $session->set('filter', $filter);
         
         // Undo/redo-pino
-        $this->loadUndoRedoStack();
+        $this->loadUndoRedoStack($this->stackKey);
         
         // Haetaan poistettavan alueen tiedot
         $columns = array(
@@ -616,7 +620,7 @@ class MaintenanceController extends BaseController
         $this->undoRedoStack->execute($terr_edit_info);
 
         $session->set(
-            'undo_redo_terr_edit',
+            $this->stackKey,
             serialize($this->undoRedoStack)
         );
 
@@ -643,7 +647,7 @@ class MaintenanceController extends BaseController
         $session = session();
         
         // Undo/redo-pino
-        $this->loadUndoRedoStack();
+        $this->loadUndoRedoStack($this->stackKey);
 
         if ($this->undoRedoStack->can_undo()) {
             $edit_info_data = $this->undoRedoStack->undo();
@@ -694,7 +698,7 @@ class MaintenanceController extends BaseController
         }
         
         $session->set(
-            'undo_redo_terr_edit',
+            $this->stackKey,
             serialize($this->undoRedoStack)
         );
        
@@ -713,7 +717,7 @@ class MaintenanceController extends BaseController
         $session = session();
         
         // Undo/redo-pino
-        $this->loadUndoRedoStack();
+        $this->loadUndoRedoStack($this->stackKey);
 
         if ($this->undoRedoStack->can_redo()) {
             $edit_info_data = $this->undoRedoStack->redo();
@@ -762,7 +766,7 @@ class MaintenanceController extends BaseController
         }
         
         $session->set(
-            'undo_redo_terr_edit',
+            $this->stackKey,
             serialize($this->undoRedoStack)
         );
         

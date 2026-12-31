@@ -25,9 +25,12 @@
 
   <div class="wrapper">
     <!-- Asetetaan navigointipalkki ja tämä sivu aktiiviseksi -->
-    <?php $sivu_tunnus = "4"; ?>
-    <?php session()->set('sivutunnus', $sivu_tunnus); ?>
-    <?= view('common/navbar') ?>
+    <?php
+    $sivu_tunnus = "4";
+    $yllapito_nakyma = "persons";
+    session()->set('sivutunnus', $sivu_tunnus);
+    ?>
+    <?= view('common/navbar', ['yllapito_nakyma' => $yllapito_nakyma]) ?>
 
     <div class="headerArea">
       <!-- Asetetaan sivun pääotsikko -->
@@ -55,12 +58,6 @@
 
       		    <input type="hidden" id="displayBaseUrl" 
                     value="<?php echo $display_baseurl; ?>" />
-
-              <input type="hidden" id="base_update_url" 
-                    value="<?php echo base_url("index.php/Person_controller/update"); ?>" />
-
-              <input type="hidden" id="base_delete_url" 
-                    value="<?php echo base_url("index.php/Person_controller/delete"); ?>" />
           </div>
 
           <!-- Ryhmä -->

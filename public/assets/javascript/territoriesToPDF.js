@@ -122,11 +122,13 @@ function personMaintenanceToPDF()
 
 	style = style + "tr th:nth-child(1) { padding-left: 0px; } ";
 	style = style + "tr th:nth-child(4), tr th:nth-child(5) {padding-left: 6px; } ";
-	style = style + "tr th:nth-child(6), tr th:nth-child(7) {padding-left: 0px; text-align: center; } ";
+	style = style + "tr th:nth-child(6) {padding-left: 0px; text-align: center; } ";
+	style = style + "tr th:nth-child(7) {visibility: hidden; } ";
 
 	style = style + "tr td:nth-child(1) {padding-left: 0px; text-align: center; }";
 	style = style + "tr td:nth-child(2), tr td:nth-child(3) {padding-left: 10px; }";
-	style = style + "tr td:nth-child(6), tr td:nth-child(7) {padding-left: 0px; text-align: center; } ";
+	style = style + "tr td:nth-child(6) {padding-left: 0px; text-align: center; } ";
+	style = style + "tr td:nth-child(7) {visibility: hidden; } ";
 	
 	style = style + ` 
 	.person_name, .person_lastname {

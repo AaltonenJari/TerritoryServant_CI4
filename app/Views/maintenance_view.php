@@ -25,9 +25,12 @@
 
   <div class="wrapper">
     <!-- Asetetaan navigointipalkki ja tämä sivu aktiiviseksi -->
-    <?php $sivu_tunnus = "4"; ?>
-    <?php session()->set('sivutunnus', $sivu_tunnus); ?>
-    <?= view('common/navbar') ?>
+    <?php
+    $sivu_tunnus = "4";
+    $yllapito_nakyma = "maintenance";
+    session()->set('sivutunnus', $sivu_tunnus);
+    ?>
+    <?= view('common/navbar', ['yllapito_nakyma' => $yllapito_nakyma]) ?>
 
     <div class="headerArea">
       <!-- Asetetaan sivun pääotsikko -->

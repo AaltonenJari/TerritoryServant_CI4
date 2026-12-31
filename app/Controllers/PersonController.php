@@ -13,6 +13,7 @@ class PersonController extends BaseController
     protected $groupModel;
 
     protected $undoRedoStack;
+    protected $stackKey;
 
     public function initController(
 		\CodeIgniter\HTTP\RequestInterface $request,
@@ -27,7 +28,9 @@ class PersonController extends BaseController
         $this->groupModel = new GroupModel();
 
         $this->undoRedoStack = new UndoRedoStack();
+        $this->stackKey = 'undo_redo_terr_edit';
     }
+
     public function display(
         $sort_by = 'person_lastname', 
         $sort_order = 'asc', 
@@ -139,7 +142,7 @@ class PersonController extends BaseController
             $session->remove('error');
         } else {
             // Myöhemmät kutsut: palautetaan aikaisempi pino
-            $this->loadUndoRedoStack();
+            $this->loadUndoRedoStack($this->stackKey);
         }
         
         $data['can_undo'] = $this->undoRedoStack->can_undo();
@@ -147,17 +150,17 @@ class PersonController extends BaseController
         
         /** SERIALIZE **/
         $session->set(
-            'undo_redo_person_edit',
+            $this->stackKey,
             serialize($this->undoRedoStack)
         );
                 
         return view('person_view', $data);
     } // display
 
-    private function loadUndoRedoStack()
+    private function loadUndoRedoStack($stackKey)
     {
         $session = session();
-        $stored_stack = $session->get('undo_redo_person_edit');
+        $stored_stack = $session->get($stackKey);
 
         if (is_string($stored_stack) && $stored_stack !== '') {
             $stack = @unserialize($stored_stack);
@@ -236,7 +239,7 @@ class PersonController extends BaseController
         return;
     } // check_update
 
-    public function update_rows()
+    private function update_rows()
     {
         $request = $this->request;
         $session = session();
@@ -256,10 +259,8 @@ class PersonController extends BaseController
         $field_old_person_leaders = $request->getPost('person_leader_old');
         $field_old_person_shows = $request->getPost('person_show_old');
         
-        $r = array();
-        
         // Undo/redo-pino
-        $this->loadUndoRedoStack();
+        $this->loadUndoRedoStack($this->stackKey);
         
         $updated_rows = 0;
         foreach ($field_person_ids as $i => $person_id) {
@@ -311,7 +312,7 @@ class PersonController extends BaseController
 
                     //Päivityksen tiedot muistiin
                     $session->set(
-                        'undo_redo_person_edit',
+                        $this->stackKey,
                         serialize($this->undoRedoStack)
                     );
 
@@ -321,7 +322,7 @@ class PersonController extends BaseController
         
         // Tallennetaan undo/redo-pino
         $session->set(
-            'undo_redo_person_edit',
+            $this->stackKey,
             serialize($this->undoRedoStack)
         );
 
@@ -487,7 +488,7 @@ class PersonController extends BaseController
         $request = $this->request;
 
         // Undo/redo-pino
-        $this->loadUndoRedoStack();
+        $this->loadUndoRedoStack($this->stackKey);
         
         $person_show = $request->getPost('person_show');
         if ($person_show != '0') {
@@ -520,7 +521,7 @@ class PersonController extends BaseController
         $this->undoRedoStack->execute($edit_info);
         
         $session->set(
-            'undo_redo_person_edit',
+            $this->stackKey,
             serialize($this->undoRedoStack)
         );
         
@@ -552,7 +553,7 @@ class PersonController extends BaseController
         $session->set('filter', $filter);
         
         // Undo/redo-pino
-        $this->loadUndoRedoStack();
+        $this->loadUndoRedoStack($this->stackKey);
         
         //Haetaan poistettavan alueen tiedot
         $columns = array(
@@ -587,7 +588,7 @@ class PersonController extends BaseController
         $this->undoRedoStack->execute($edit_info);
 
         $session->set(
-            'undo_redo_person_edit',
+            $this->stackKey,
             serialize($this->undoRedoStack)
         );
         
@@ -615,7 +616,7 @@ class PersonController extends BaseController
         $session = session();
         
         // Undo/redo-pino
-        $this->loadUndoRedoStack();
+        $this->loadUndoRedoStack($this->stackKey);
         
         if ($this->undoRedoStack->can_undo()) {
             $edit_info_data = $this->undoRedoStack->undo();
@@ -638,7 +639,7 @@ class PersonController extends BaseController
                     //Poista lisätty rivi
                     $person_id = $this->personModel->get_id_by_name($edit_info_data['data_new']['person_name'], $edit_info_data['data_new']['person_lastname']);
                     $this->personModel->deletePerson($person_id);
-                    $info_message = 'Henkilön ' . $edit_info_data['data_new']['person_name'] . ' ' .  $edit_info_data['data_new']['person_lastname'] . ' lisäys peruttu.';
+                    $info_message = 'Henkilön ' . $edit_info_data['data_new']['person_name'] . ' ' . $edit_info_data['data_new']['person_lastname'] . ' lisäys peruttu.';
                     break;
                     
                 case "delete":
@@ -667,7 +668,7 @@ class PersonController extends BaseController
         }
         
         $session->set(
-            'undo_redo_person_edit',
+            $this->stackKey,
             serialize($this->undoRedoStack)
         );
 
@@ -687,7 +688,7 @@ class PersonController extends BaseController
        $session = session();
         
         // Undo/redo-pino
-        $this->loadUndoRedoStack();
+        $this->loadUndoRedoStack($this->stackKey);
         
         if ($this->undoRedoStack->can_redo()) {
             $edit_info_data = $this->undoRedoStack->redo();
@@ -736,7 +737,7 @@ class PersonController extends BaseController
         }
         
         $session->set(
-            'undo_redo_person_edit', 
+            $this->stackKey, 
             serialize($this->undoRedoStack)
         );
         

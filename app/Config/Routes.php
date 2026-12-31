@@ -49,6 +49,7 @@ $routes->post(
 $routes->get('delete_territory', 'MaintenanceController::delete');
 $routes->post('check_insert', 'MaintenanceController::check_insert');
 
+//Henkilöt
 $routes->get('persons', 'PersonController::display');
 $routes->post(
     'check_person_update',
@@ -57,7 +58,15 @@ $routes->post(
 $routes->get('delete_person', 'PersonController::delete');
 $routes->post('check_person_insert', 'PersonController::check_insert');
 
+//Ryhmät
 $routes->get('groups', 'GroupController::display');
+$routes->post(
+    'check_group_update',
+    'GroupController::check_update'
+);
+$routes->get('delete_group', 'GroupController::delete');
+$routes->post('check_group_insert', 'GroupController::check_insert');
+
 
 $routes->get('database-test', 'DatabaseTest::index');
 $routes->get('test-territory-search', 'TestTerritoryController::search');

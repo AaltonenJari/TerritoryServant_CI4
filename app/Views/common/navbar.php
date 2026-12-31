@@ -5,6 +5,44 @@
   <?php $base_url = base_url("/") ?>
   <input type="hidden" id="baseUrl" value="<?= base_url() ?>" />
 
+  <?php
+
+  $active_view = $yllapito_nakyma ?? null;
+
+  $stack_keys = [
+      'maintenance' => 'undo_redo_terr_edit',
+      'persons'     => 'undo_redo_person_edit',
+      'groups'      => 'undo_redo_group_edit'
+  ];
+
+  $previous_view = session()->get('active_maintenance_view');
+
+  // Jos poistutaan ylläpitonäkymästä toiselle sivulle,
+  // tyhjennetään kaikki kolme pinoa.
+  if ($active_view === null && $previous_view !== null) {
+
+      foreach ($stack_keys as $session_key) {
+          session()->remove($session_key);
+      }
+  }
+  // Jos siirrytään ylläpitonäkymästä toiseen,
+  // tyhjennetään vain poistuvan näkymän pino.
+  elseif (
+      $active_view !== null &&
+      $previous_view !== null &&
+      $active_view !== $previous_view
+  ) {
+      session()->remove($stack_keys[$previous_view]);
+  }
+
+  // Tallennetaan nykyinen näkymä.
+  session()->set(
+      'active_maintenance_view',
+      isset($stack_keys[$active_view]) ? $active_view : null
+  );
+
+  ?>
+
     <div class="nav_wrapper">
       <ul class="wrapper-navbar">
         <li class="navbar-item">
